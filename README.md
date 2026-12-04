@@ -37,7 +37,7 @@ tests/               testes automatizados (pytest)
 instalar.sh          instala e configura tudo numa VM Ubuntu
 ```
 
-Logins de demonstração (criados por `app/seed_demo.py`): coordenador `coordenacao@demo.edu` / `Coord2026!`;
+Logins de demonstração (criados por `app/seed_demo.py`; `python -m app.seed_exemplos` acrescenta agendamentos de exemplo): coordenador `coordenacao@demo.edu` / `Coord2026!`;
 alunos RA `1234567` ou `7654321` / `Aluno2026!`. Para ver as telas sem servidor, abra com `?demo`.
 
 ---

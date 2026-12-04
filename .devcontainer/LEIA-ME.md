@@ -11,8 +11,17 @@ SQL Server) está no `README.md`, seção Instalação.
 | Perfil | Login | Senha |
 |---|---|---|
 | Coordenação | `coordenacao@demo.edu` | `Coord2026!` |
-| Aluno | RA `1234567` ou `7654321` | `Aluno2026!` |
+| Aluno | RA `1234567` (Lucas), `7654321` (Beatriz) ou `2223334` (Rafael) | `Aluno2026!` |
 | Administração | tela `/#admin` (atalho no topo) | chave `dev` |
+
+## Dados de exemplo
+
+O banco já começa com: três reuniões confirmadas nos próximos dias (uma de cada aluno), dois atestados
+esperando resposta da coordenação, um horário bloqueado na próxima quinta (15h às 16h) e, no histórico
+do Lucas, uma reunião realizada com avaliação e outra cancelada.
+
+As datas são calculadas a partir do dia em que o banco foi criado. Se o Codespace ficou parado por dias,
+**recrie os dados antes de apresentar** (último comando abaixo), para as reuniões voltarem a ser futuras.
 
 ## Compartilhar com quem não tem conta no GitHub
 
@@ -29,5 +38,5 @@ o sistema sobe sozinho e o link continua o mesmo.
 ```bash
 tail -f /tmp/agendamento.log        # ver os erros do servidor
 bash .devcontainer/iniciar.sh       # subir o servidor de novo
-pkill -f uvicorn; rm -f dev.db; bash .devcontainer/iniciar.sh   # voltar os dados ao início
+pkill -f uvicorn; rm -rf dev.db uploads; bash .devcontainer/iniciar.sh   # recriar os dados de exemplo
 ```

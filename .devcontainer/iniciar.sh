@@ -4,7 +4,9 @@
 set -u
 cd "$(dirname "$0")/.."
 
-python -m app.seed_demo            # cria dev.db na primeira vez; depois só confere
+# Codespace criado antes dos exemplos não tem o httpx (requirements-dev): instala na hora
+python -c "import httpx" 2>/dev/null || pip install -q --no-cache-dir -r requirements-dev.txt
+python -m app.seed_exemplos        # banco novo: contas de demonstração + agendamentos de exemplo
 
 if ! curl -fs http://127.0.0.1:8000/api/saude >/dev/null 2>&1; then
   # setsid + nohup: o servidor continua rodando depois que este script termina

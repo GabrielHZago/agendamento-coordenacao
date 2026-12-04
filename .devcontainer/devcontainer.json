@@ -3,7 +3,7 @@
   // A instalação de verdade (VM Ubuntu + SQL Server) continua sendo o instalar.sh.
   "name": "Agenda da Coordenação (demonstração)",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "postCreateCommand": "pip install --no-cache-dir -r requirements.txt",
+  "postCreateCommand": "pip install --no-cache-dir -r requirements-dev.txt",
   "postStartCommand": "bash .devcontainer/iniciar.sh",
   "forwardPorts": [8000],
   "portsAttributes": {
