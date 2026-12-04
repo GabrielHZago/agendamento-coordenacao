@@ -50,6 +50,14 @@ MODO_APRESENTACAO = os.getenv("MODO_APRESENTACAO", os.getenv("RECUPERACAO_MOSTRA
                                                              "1" if DESENVOLVIMENTO else "0")) == "1"
 RECUPERACAO_MOSTRA_LINK = MODO_APRESENTACAO
 
+# GitHub Codespaces: o proxy do GitHub entrega o pedido com Host=localhost, mas o navegador manda
+# Origin com o endereço público (nome-8000.app.github.dev). Sem isto, a proteção contra CSRF recusaria
+# o login. O endereço vem das variáveis que o próprio Codespace define, não do pedido.
+ORIGENS_EXTRAS: set[str] = set()
+if os.getenv("CODESPACE_NAME") and os.getenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN"):
+    ORIGENS_EXTRAS.add(f"{os.getenv('CODESPACE_NAME')}-{os.getenv('PORTA', '8000')}."
+                       f"{os.getenv('GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN')}")
+
 # Status (tb_status)
 PENDENTE, APROVADA, RECUSADA, CANCELADA, REALIZADA = 1, 2, 3, 4, 5
 NOMES_STATUS = {1: "Pendente", 2: "Aprovada", 3: "Recusada", 4: "Cancelada", 5: "Realizada"}

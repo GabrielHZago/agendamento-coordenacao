@@ -99,6 +99,14 @@ Qualquer celular ou computador **na mesma rede** abre o endereço mostrado no na
 - Só as portas 22 (SSH, com limite contra força bruta) e 80 (nginx) ficam abertas.
   O uvicorn (8000) e o banco (1433) só aceitam conexões de dentro da VM.
 
+## Demonstração no navegador (GitHub Codespaces)
+
+[![Abrir no GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/GabrielHZago/agendamento-coordenacao?quickstart=1)
+
+Sem instalar nada: clique no botão (precisa de conta no GitHub), espere de 1 a 2 minutos e o sistema
+abre sozinho, com SQLite e dados de demonstração. Para mandar o link a quem não tem conta, deixe a
+porta 8000 **pública** na aba PORTAS. Detalhes em `.devcontainer/LEIA-ME.md`.
+
 ## Desenvolvimento local (sem SQL Server)
 
 ```bash

@@ -1,0 +1,15 @@
+{
+  // Demonstração no GitHub Codespaces: roda com SQLite e dados de exemplo, sem SQL Server.
+  // A instalação de verdade (VM Ubuntu + SQL Server) continua sendo o instalar.sh.
+  "name": "Agenda da Coordenação (demonstração)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install --no-cache-dir -r requirements.txt",
+  "postStartCommand": "bash .devcontainer/iniciar.sh",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Agenda da Coordenação", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": [".devcontainer/LEIA-ME.md"] }
+  }
+}

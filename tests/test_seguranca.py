@@ -83,6 +83,17 @@ def test_origem_de_outro_site_recusada(client_anonimo):
     assert r.status_code == 200
 
 
+def test_origem_do_codespace_aceita(client_anonimo, monkeypatch):
+    # No Codespace o Host chega como localhost, e só o endereço público do próprio Codespace é aceito
+    from app import protecao
+    monkeypatch.setattr(protecao, "ORIGENS_EXTRAS", {"demo-8000.app.github.dev"})
+    corpo = {"perfil": "aluno", "login": "1234567", "senha": "Aluno2026!"}
+    r = client_anonimo.post("/api/login", json=corpo, headers={"Origin": "https://outro-8000.app.github.dev"})
+    assert r.status_code == 403
+    r = client_anonimo.post("/api/login", json=corpo, headers={"Origin": "https://demo-8000.app.github.dev"})
+    assert r.status_code == 200
+
+
 def test_busca_com_colchete(lucas):
     # "[" é curinga no LIKE do SQL Server; aqui só garante que a busca não quebra
     assert lucas.get("/api/agendamentos/meus?q=[a-z]").status_code == 200

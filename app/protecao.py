@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse
 from slowapi import Limiter
 from slowapi.util import get_remote_address
 
-from .config import LIMITE_REQUISICOES, UPLOAD_MAX_MB, MAX_ARQUIVOS
+from .config import LIMITE_REQUISICOES, ORIGENS_EXTRAS, UPLOAD_MAX_MB, MAX_ARQUIVOS
 
 
 def chave_do_cliente(request: Request) -> str:
@@ -65,7 +65,7 @@ def origem_estrangeira(request: Request) -> bool:
     origem = request.headers.get("origin")
     if not origem or request.method not in METODOS_QUE_ALTERAM:
         return False
-    return urlsplit(origem).netloc != request.headers.get("host", "")
+    return urlsplit(origem).netloc not in {request.headers.get("host", ""), *ORIGENS_EXTRAS}
 
 
 async def cabecalhos_e_tamanho(request: Request, call_next):
